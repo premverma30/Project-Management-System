@@ -165,11 +165,18 @@ const storage =
 const stripSessionTransform = createTransform(
   // inbound: runs before persisting
   (inboundState: any) => {
-    const { backendToken, mongoId, ...rest } = inboundState;
-    return rest;
+    const persistedState = { ...inboundState };
+    delete persistedState.backendToken;
+    delete persistedState.mongoId;
+    return persistedState;
   },
-  // outbound: runs when rehydrating — pass through as-is
-  (outboundState: any) => outboundState,
+  // outbound: also discard credentials from any older persisted state.
+  (outboundState: any) => {
+    const persistedState = { ...outboundState };
+    delete persistedState.backendToken;
+    delete persistedState.mongoId;
+    return persistedState;
+  },
   { whitelist: ["global"] },
 );
 

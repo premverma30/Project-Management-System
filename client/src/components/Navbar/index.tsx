@@ -6,11 +6,12 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/app/redux";
 import { setIsDarkMode, setIsSidebarCollapsed } from "@/state";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useGetTasksByUserQuery } from "@/state/api";
 import { Button } from "@/components/ui/Button";
 import Image from "next/image";
 import { useState } from "react";
+import { logout } from "@/lib/logout";
 
 const Navbar = () => {
   const dispatch = useAppDispatch();
@@ -119,7 +120,7 @@ const Navbar = () => {
           </div>
 
           <Button
-            onClick={() => signOut()}
+            onClick={() => void logout(dispatch)}
             variant="ghost"
             size="sm"
             className="text-muted-foreground hover:text-destructive hover:bg-destructive/10 px-2"

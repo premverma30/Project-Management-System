@@ -25,8 +25,9 @@ import React, { useState } from "react";
 import { useAppDispatch, useAppSelector } from "@/app/redux";
 import { setIsSidebarCollapsed } from "@/state";
 import { useGetProjectsQuery } from "@/state/api";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import ModalNewProject from "@/app/project/ModalNewProject";
+import { logout } from "@/lib/logout";
 
 const Sidebar = () => {
   const [showProjects, setShowProjects] = useState(true);
@@ -179,7 +180,7 @@ const Sidebar = () => {
           </span>
           <button
             className="ml-auto rounded-md bg-destructive/10 px-3 py-1.5 text-xs font-semibold text-destructive hover:bg-destructive hover:text-destructive-foreground transition-colors"
-            onClick={() => signOut()}
+            onClick={() => void logout(dispatch)}
           >
             Sign out
           </button>

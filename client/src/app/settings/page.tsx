@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useSession, signOut } from "next-auth/react";
+import { useSession } from "next-auth/react";
 import { useGetAuthUserQuery } from "@/state/api";
 import Header from "@/components/Header";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/Card";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { useAppDispatch, useAppSelector } from "../redux";
+import { logout } from "@/lib/logout";
 import { setIsDarkMode, setIsSidebarCollapsed } from "@/state";
 import { ModalEditProfile } from "@/components/ModalEditProfile";
 import {
@@ -621,7 +622,7 @@ const Settings = () => {
                 </span>
               </div>
               <button
-                onClick={() => signOut()}
+                onClick={() => void logout(dispatch)}
                 className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-destructive/10 text-destructive border border-destructive/30 hover:bg-destructive/20 transition-colors text-sm font-medium whitespace-nowrap"
               >
                 <LogOut className="h-4 w-4" />
